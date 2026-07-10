@@ -5,10 +5,12 @@ const CartContext = createContext();
 const API_BASE = '/api';
 
 export function CartProvider({ children }) {
+  
   const [items, setItems] = useState(() => {
     const saved = localStorage.getItem('cartItems');
     return saved ? JSON.parse(saved) : [];
   });
+  
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
 
